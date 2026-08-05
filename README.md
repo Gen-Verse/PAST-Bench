@@ -5,14 +5,15 @@
 ### Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents
 
 <p>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache-2.0"></a>
-  <a href="https://arxiv.org/abs/2505.15809">
+  <a href="https://arxiv.org/abs/2608.04003">
     <img
-      src="https://img.shields.io/badge/PAST--Bench-Paper-red?logo=arxiv&logoColor=red"
+      src="https://img.shields.io/badge/PAST--Bench-arxiv:2608.04003-red?logo=arxiv&logoColor=red"
       alt="Bench Paper on arXiv"
     />
-  </a></p>
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache-2.0"></a>
+</p>
 
 </div>
 
@@ -343,7 +344,7 @@ These components keep their original license files under `agents/`.
 @article{xue2026pastbench,
   title={PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents},
   author={Xue, Shuhan and Ding, Zixin and Shen, Yichen and Wang, Yinjie and Yin, Zhenfei and Wu, Yingcheng and Chen, Yuxin and Wang, Mengdi and Yang, Ling},
-  journal={arXiv preprint arXiv:},
+  journal={arXiv preprint arXiv:2608.04003},
   year={2026}
 }
 ```
