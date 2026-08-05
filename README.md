@@ -2,33 +2,37 @@
 
 # PAST-Bench
 
-**A benchmark for experience-driven evolution in personal agents**
+### Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents
 
 <p>
   <img src="https://img.shields.io/badge/Python-3.11%2B-blue.svg" alt="Python 3.11+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/Task%20Families-26-purple.svg" alt="26 task families">
-</p>
+  <a href="https://arxiv.org/abs/2505.15809">
+    <img
+      src="https://img.shields.io/badge/PAST--Bench-Paper-red?logo=arxiv&logoColor=red"
+      alt="Bench Paper on arXiv"
+    />
+  </a></p>
 
 </div>
 
 ## 🌟 Overview
 
-PAST-Bench asks a simple question: **does an agent improve across sessions because it keeps and reuses experience?**
+> **Does a persistent agent actually improve by learning from its past experience?**
 
-The benchmark runs related tasks over time. Early episodes give the agent a chance to learn. Later episodes test whether that experience carries over. Matched controls help separate real persistence gains from model strength, shortcuts, or stale state.
+**PAST-Bench** is a benchmark for evaluating and attributing cross-session improvement in persistent agents. Rather than scoring isolated tasks, it evaluates ordered task-family sequences in which earlier episodes create opportunities to retain experience and later fresh-session episodes test whether that experience improves future behavior.
+
+## Key Contributions
+
+- **PAST-Bench: a controlled benchmark for attributable cross-session improvement.** PAST-Bench evaluates agents through longitudinal fresh-session task sequences and combines matched persistence-on/off controls with artifact- and trace-level evidence. It contains **26 task families and 204 episodes** across Memory, Procedural Reuse, Information Gathering, and Update, enabling both capability-level evaluation and mechanism-level attribution.
+
+- **Hermes+: a diagnosis-driven framework for experience-based improvement.** Guided by failures identified through PAST-Bench, Hermes+ augments the agent loop with five targeted mechanisms—**Plan, Render, Route, Gate, and Close**—to improve how experience is consulted, represented, routed, retrieved, and updated across sessions.
+
 
 <p align="center">
   <img src="assets/past_bench_overview.png" alt="PAST-Bench overview" width="100%">
 </p>
 
-PAST-Bench includes:
-
-- four ability dimensions;
-- 26 task families and 204 episode tasks;
-- matched runs with and without persistent evolution;
-- task scores and mechanism-level evidence;
-- adapters for several personal-agent frameworks.
 
 ## 🚀 Quick Start
 
@@ -332,6 +336,17 @@ PAST-Bench includes adapters or local copies of:
 - [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw)
 
 These components keep their original license files under `agents/`.
+
+## 📖 Citation
+
+```
+@article{xue2026pastbench,
+  title={PAST-Bench: Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents},
+  author={Xue, Shuhan and Ding, Zixin and Shen, Yichen and Wang, Yinjie and Yin, Zhenfei and Wu, Yingcheng and Chen, Yuxin and Wang, Mengdi and Yang, Ling},
+  journal={arXiv preprint arXiv:},
+  year={2026}
+}
+```
 
 ## 📄 License
 
