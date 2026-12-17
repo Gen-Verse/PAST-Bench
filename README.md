@@ -2,7 +2,7 @@
 
 # PAST-Bench
 
-### Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents
+### [ICLR 2027] Benchmarking the Foundations of Recursive Self-Improvement in Personal Agents
 
 <p>
   <a href="https://arxiv.org/abs/2608.04003">
