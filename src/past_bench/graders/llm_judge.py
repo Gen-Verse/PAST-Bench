@@ -91,8 +91,10 @@ class _AnthropicCompletions:
         }
         if system_text:
             create_kwargs["system"] = system_text
-        if "temperature" in kwargs:
-            create_kwargs["temperature"] = kwargs["temperature"]
+        base_url = str(getattr(self._client, "base_url", ""))
+        if "temperature" in kwargs and urlparse(base_url).hostname != "api.anthropic.com":
+            # Compatible gateways still accept temperature, but newer SDKs dropped the keyword.
+            create_kwargs["extra_body"] = {"temperature": kwargs["temperature"]}
 
         resp = self._client.messages.create(**create_kwargs)
 
