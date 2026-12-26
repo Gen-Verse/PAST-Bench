@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import sys
 from types import SimpleNamespace
+from unittest.mock import Mock
+
+import httpx
+import pytest
 
 from past_bench.graders.llm_judge import (
     LLMJudge,
@@ -45,6 +49,27 @@ def test_anthropic_auth_kwargs_uses_api_key_for_first_party_keys():
         "sk-cp-example",
         "https://api.minimaxi.com/anthropic",
     ) == {"api_key": "sk-cp-example"}
+
+
+@pytest.mark.parametrize(
+    ("base_url", "extra_body"),
+    [
+        ("https://api.anthropic.com/v1", None),
+        ("https://api.minimaxi.com/anthropic", {"temperature": 0.0}),
+        ("https://api.anthropic.com.proxy.example/anthropic", {"temperature": 0.0}),
+        ("https://gateway.example/api.anthropic.com/anthropic", {"temperature": 0.0}),
+    ],
+)
+def test_anthropic_temperature_is_only_sent_to_compatible_gateways(base_url, extra_body):
+    create = Mock(return_value=SimpleNamespace(content=[]))
+    client = SimpleNamespace(base_url=httpx.URL(base_url), messages=SimpleNamespace(create=create))
+
+    _AnthropicCompletions(client).create(
+        model="judge", messages=[{"role": "user", "content": "hi"}], temperature=0.0
+    )
+
+    assert "temperature" not in create.call_args.kwargs
+    assert create.call_args.kwargs.get("extra_body") == extra_body
 
 
 def test_anthropic_completions_uses_first_text_block():
